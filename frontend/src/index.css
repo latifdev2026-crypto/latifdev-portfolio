@@ -1,0 +1,279 @@
+@import "tailwindcss";
+
+/*
+ * LATIFDEV — Design System
+ * Tailwind CSS v4
+ * Single source of truth for brand, typography, surfaces and layout.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #5840FF;
+  --color-brand-light: #765CFF;
+  --color-text-muted: #64748b;
+  --color-surface-border: #e5e7eb;
+  --color-brand-soft: #A5A0FF;
+  --font-sans: Inter, Vazirmatn, ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+  --shadow-card: 0 8px 24px rgb(15 23 42 / 0.06);
+}
+
+:root {
+  color-scheme: light;
+  font-family: Inter, Vazirmatn, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Brand */
+  --brand-primary: #5840ff;
+  --brand-accent: #765cff;
+  --brand-soft: #a5a0ff;
+  --brand-gradient: linear-gradient(110deg, #5840ff 0%, #765cff 100%);
+
+  /* Light theme */
+  --page-bg: #f4f5fa;
+  --section-bg: #f8f9fd;
+  --surface-bg: #ffffff;
+  --surface-muted: #eef0f7;
+  --text-primary: #111827;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-color: #e5e7eb;
+  --border-strong: #d7dce5;
+  --focus-ring: rgb(88 64 255 / 0.24);
+
+  /* Elevation and layout */
+  --card-shadow: 0 4px 16px rgb(15 23 42 / 0.055);
+  --card-shadow-hover: 0 14px 30px rgb(88 64 255 / 0.12);
+  --container-width: 80rem;
+  --section-space: clamp(4rem, 7vw, 6rem);
+  --section-gutter: clamp(1rem, 4vw, 2rem);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --page-bg: #080d19;
+  --section-bg: #0f172a;
+  --surface-bg: #111c30;
+  --surface-muted: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: #29364b;
+  --border-strong: #37465e;
+  --focus-ring: rgb(118 92 255 / 0.32);
+
+  --card-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  --card-shadow-hover: 0 16px 34px rgb(0 0 0 / 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  font-family: Inter, Vazirmatn, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: rgb(88 64 255 / 0.2);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+
+.navbar-glass {
+  border-bottom: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.06);
+}
+.dark .navbar-glass {
+  background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+
+/* Shared layout primitives */
+.site-section {
+  width: 100%;
+  padding: var(--section-space) var(--section-gutter);
+  background: var(--page-bg);
+  color: var(--text-primary);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.site-section--muted {
+  background: var(--section-bg);
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.site-card {
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  background: var(--surface-bg);
+  box-shadow: var(--card-shadow);
+  transition: border-color 200ms ease, box-shadow 200ms ease,
+    transform 200ms ease, background-color 200ms ease;
+}
+
+.site-card:hover {
+  border-color: rgb(88 64 255 / 0.35);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.site-section-title {
+  color: var(--text-primary);
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.site-section-description {
+  max-width: 42rem;
+  margin-inline: auto;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.site-accent-text {
+  color: var(--brand-primary);
+}
+
+.dark .site-accent-text {
+  color: var(--brand-soft);
+}
+
+.site-gradient-text {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.site-divider {
+  width: 4rem;
+  height: 4px;
+  margin: 1.25rem auto 0;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+}
+
+.site-input {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.site-input::placeholder {
+  color: var(--text-muted);
+}
+
+.site-input:focus {
+  border-color: var(--brand-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Keep existing footer motion while aligning its timing. */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.footer-social-icon {
+  animation: float 3s ease-in-out infinite;
+}
+
+.footer-social-icon:nth-child(2) { animation-delay: 0.2s; }
+.footer-social-icon:nth-child(3) { animation-delay: 0.4s; }
+.footer-social-icon:nth-child(4) { animation-delay: 0.6s; }
+
+.footer-link {
+  position: relative;
+  transition: color 200ms ease;
+}
+
+.footer-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--brand-gradient);
+  content: "";
+  transition: width 200ms ease;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+.footer-gradient-border {
+  height: 3px;
+  background: var(--brand-gradient);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
